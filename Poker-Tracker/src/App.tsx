@@ -11,7 +11,6 @@ import './App.css';
 function App() {
   const [currentView, setCurrentView] = useState<'import' | 'stats'>('stats');
   const [hasData, setHasData] = useState(false);
-  const [fileDetails, setFileDetails] = useState<FileDetails[]>([]);
   const [parsedHands, setParsedHands] = useState<ParsedHand[]>([]);
   const [filters, setFilters] = useState<FilterOptions>({
     holeCards: '',
@@ -22,8 +21,6 @@ function App() {
   });
 
   const handleFileUpload = async (files: FileList, details: FileDetails[]) => {
-    setFileDetails(details);
-    
     // Parse all hand histories
     const allHands: ParsedHand[] = [];
     for (let i = 0; i < files.length; i++) {
