@@ -84,7 +84,6 @@ function App() {
             />
             <StatsView 
               hasData={hasData} 
-              fileDetails={fileDetails}
               stats={stats}
             />
           </>

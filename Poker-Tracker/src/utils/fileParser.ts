@@ -1,4 +1,4 @@
-import type { FileDetails, ParsedHand } from '../types/handHistory';
+import type { FileDetails } from '../types/handHistory';
 
 export async function parseHandHistoryFile(file: File): Promise<FileDetails> {
   const text = await file.text();

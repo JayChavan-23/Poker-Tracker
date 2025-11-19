@@ -177,12 +177,9 @@ function parseSingleHand(block: string): ParsedHand | null {
   let heroFoldedPreFlop = false;
   let heroFoldedFlop = false;
   let heroFoldedTurn = false;
-  let heroFoldedRiver = false;
-  let heroAllInAction: Action | null = null;
   let heroPreFlopRaise: Action | null = null;
   let heroFaced3Bet = false;
   let heroFacedCBet = false;
-  let heroMade4Bet = false;
 
   for (const line of lines) {
     // Detect street changes
@@ -219,20 +216,18 @@ function parseSingleHand(block: string): ParsedHand | null {
     }
 
     // Parse actions
-    const action = parseActionLine(line, currentStreet, heroPlayerId, playerIdMap, players);
+    const action = parseActionLine(line, currentStreet, playerIdMap, players);
     if (action) {
       // Track hero folds by street
       if (action.isHero && action.action === 'fold') {
         if (currentStreet === 'preflop') heroFoldedPreFlop = true;
         else if (currentStreet === 'flop') heroFoldedFlop = true;
         else if (currentStreet === 'turn') heroFoldedTurn = true;
-        else if (currentStreet === 'river') heroFoldedRiver = true;
       }
 
       // Track all-in actions
       if (action.isHero && action.action === 'allin') {
         wasAllIn = true;
-        heroAllInAction = action;
       }
 
       // Track pre-flop raises for 3-bet/4-bet detection
@@ -408,7 +403,6 @@ function parseSingleHand(block: string): ParsedHand | null {
 function parseActionLine(
   line: string,
   street: 'preflop' | 'flop' | 'turn' | 'river',
-  heroPlayerId: string,
   playerIdMap: Record<number, string>,
   players: Player[]
 ): Action | null {

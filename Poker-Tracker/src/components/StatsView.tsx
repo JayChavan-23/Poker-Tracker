@@ -1,14 +1,13 @@
 import PokerCharts from './PokerCharts';
-import type { FileDetails, PokerStats } from '../types/handHistory';
+import type { PokerStats } from '../types/handHistory';
 import './StatsView.css';
 
 interface StatsViewProps {
   hasData: boolean;
-  fileDetails: FileDetails[];
   stats: PokerStats;
 }
 
-export default function StatsView({ hasData, fileDetails, stats }: StatsViewProps) {
+export default function StatsView({ hasData, stats }: StatsViewProps) {
   if (!hasData) {
     return (
       <div className="stats-view empty">
