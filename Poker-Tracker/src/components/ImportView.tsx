@@ -1,10 +1,8 @@
 import { useRef, useState } from 'react';
-import { parseHandHistoryFile } from '../utils/fileParser';
-import type { FileDetails } from '../types/handHistory';
 import './ImportView.css';
 
 interface ImportViewProps {
-  onFileUpload: (files: FileList, fileDetails: FileDetails[]) => void;
+  onFileUpload: (files: FileList) => void;
 }
 
 export default function ImportView({ onFileUpload }: ImportViewProps) {
@@ -13,18 +11,9 @@ export default function ImportView({ onFileUpload }: ImportViewProps) {
 
   const processFiles = async (files: FileList) => {
     setIsProcessing(true);
-    const details: FileDetails[] = [];
     
     try {
-      for (let i = 0; i < files.length; i++) {
-        const file = files[i];
-        if (file.type === 'text/plain' || file.name.endsWith('.txt')) {
-          const detail = await parseHandHistoryFile(file);
-          details.push(detail);
-        }
-      }
-      
-      onFileUpload(files, details);
+      onFileUpload(files);
     } catch (error) {
       console.error('Error processing files:', error);
     } finally {

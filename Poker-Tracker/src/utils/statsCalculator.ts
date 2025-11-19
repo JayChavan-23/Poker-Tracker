@@ -265,11 +265,6 @@ function filterHands(hands: ParsedHand[], filters: FilterOptions): ParsedHand[] 
     return true;
   });
   
-  // Debug: only log when filtering is active
-  if (filters.holeCards && filters.holeCards.trim()) {
-    console.log(`Filter "${filters.holeCards}": ${filtered.length} hands matched out of ${hands.length} total`);
-  }
-  
   return filtered;
 }
 

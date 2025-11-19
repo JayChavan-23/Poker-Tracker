@@ -3,7 +3,7 @@ import ViewToggle from './components/ViewToggle';
 import FilterSidebar from './components/FilterSidebar';
 import StatsView from './components/StatsView';
 import ImportView from './components/ImportView';
-import type { FileDetails, ParsedHand, FilterOptions } from './types/handHistory';
+import type { ParsedHand, FilterOptions } from './types/handHistory';
 import { parseHandHistory } from './utils/handParser';
 import { calculateStats } from './utils/statsCalculator';
 import './App.css';
@@ -20,7 +20,7 @@ function App() {
     blindStakes: '',
   });
 
-  const handleFileUpload = async (files: FileList, details: FileDetails[]) => {
+  const handleFileUpload = async (files: FileList) => {
     // Parse all hand histories
     const allHands: ParsedHand[] = [];
     for (let i = 0; i < files.length; i++) {
