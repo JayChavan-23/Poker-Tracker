@@ -1,0 +1,149 @@
+.stats-view {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.stats-view.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+.empty-state {
+  text-align: center;
+}
+
+.empty-state h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.file-details-section {
+  margin-bottom: 3rem;
+}
+
+.section-title {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.stats-title {
+  margin: 0 0 2rem 0;
+  font-size: 2rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.stat-card {
+  background-color: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 1.5rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.stat-value.positive {
+  color: #4ade80;
+}
+
+.stat-value.negative {
+  color: #f87171;
+}
+
+.stat-description {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 0.25rem;
+}
+
+.stats-info {
+  margin-bottom: 1.5rem;
+}
+
+.stats-hands {
+  margin: 0;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.stat-section {
+  margin-bottom: 3rem;
+}
+
+.stat-section-title {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #333;
+}
+
+@media (prefers-color-scheme: light) {
+  .empty-state h2 {
+    color: rgba(0, 0, 0, 0.7);
+  }
+  
+  .empty-state p {
+    color: rgba(0, 0, 0, 0.5);
+  }
+  
+  .section-title {
+    color: rgba(0, 0, 0, 0.9);
+  }
+  
+  .stats-title {
+    color: rgba(0, 0, 0, 0.9);
+  }
+  
+  .stat-card {
+    background-color: white;
+    border: 1px solid #ddd;
+  }
+  
+  .stat-label {
+    color: rgba(0, 0, 0, 0.6);
+  }
+  
+  .stat-value {
+    color: rgba(0, 0, 0, 0.9);
+  }
+}
+

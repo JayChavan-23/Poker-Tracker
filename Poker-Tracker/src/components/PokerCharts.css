@@ -1,0 +1,48 @@
+.poker-charts {
+  margin-bottom: 3rem;
+}
+
+.charts-title {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  overflow-x: auto;
+}
+
+.chart-card {
+  background-color: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 1rem;
+  min-width: 0;
+}
+
+.chart-title {
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+@media (prefers-color-scheme: light) {
+  .charts-title {
+    color: rgba(0, 0, 0, 0.9);
+  }
+  
+  .chart-card {
+    background-color: white;
+    border: 1px solid #ddd;
+  }
+  
+  .chart-title {
+    color: rgba(0, 0, 0, 0.9);
+  }
+}
+
